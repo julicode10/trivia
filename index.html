@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Blast - Pon a prueba tus conocimientos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Pantalla de Inicio */
+        .start-screen {
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .start-screen h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .start-screen p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #b8b8b8;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Pantalla de Juego */
+        .game-screen {
+            display: none;
+        }
+
+        .game-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-item span {
+            display: block;
+            font-size: 0.9rem;
+            color: #b8b8b8;
+        }
+
+        .info-item strong {
+            font-size: 1.3rem;
+            color: #00ff88;
+        }
+
+        .timer-container {
+            margin-bottom: 25px;
+        }
+
+        .timer-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #b8b8b8;
+        }
+
+        .timer-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .timer-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88 0%, #00d4ff 100%);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+            width: 100%;
+        }
+
+        .timer-progress.warning {
+            background: linear-gradient(90deg, #ffaa00 0%, #ff8800 100%);
+        }
+
+        .timer-progress.danger {
+            background: linear-gradient(90deg, #ff4444 0%, #ff0000 100%);
+            animation: pulse 1s infinite;
+        }
+
+        .timer-text {
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #00ff88;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 255, 136, 0.5);
+            transform: translateX(5px);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+            border-color: #00ff88;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            border-color: #ff4444;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .option-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+        }
+
+        .btn-next {
+            width: 100%;
+            margin-top: 20px;
+            padding: 18px;
+            font-size: 1.1rem;
+        }
+
+        /* Pantalla de Resultados */
+        .results-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .results-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .trophy-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        .results-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 30px 0;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-stats {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .stat-label {
+            color: #b8b8b8;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .message.excellent {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .message.good {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+
+        .message.needs-practice {
+            background: rgba(255, 170, 0, 0.2);
+            border-color: #ffaa00;
+            color: #ffaa00;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            .start-screen h1 {
+                font-size: 2rem;
+            }
+
+            .question-text {
+                font-size: 1.4rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .score-display {
+                font-size: 3rem;
+            }
+
+            .results-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+
+            .start-screen h1 {
+                font-size: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de Inicio -->
+        <div class="start-screen" id="startScreen">
+            <h1>🎯 Trivia Blast</h1>
+            <p>¿Listo para ser un Campeón de Trivia?</p>
+            <p style="font-size: 1rem; color: #888;">Pon a prueba tus conocimientos con preguntas variadas</p>
+            <button class="btn" onclick="startGame()">Empezar a Jugar</button>
+        </div>
+
+        <!-- Pantalla de Juego -->
+        <div class="game-screen" id="gameScreen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="info-item">
+                        <span>Pregunta</span>
+                        <strong id="questionCounter">1/10</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>Puntos</span>
+                        <strong id="currentScore">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timer-container">
+                <div class="timer-label">
+                    <span>Tiempo restante</span>
+                    <span class="timer-text" id="timerText">30s</span>
+                </div>
+                <div class="timer-bar">
+                    <div class="timer-progress" id="timerProgress"></div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number" id="questionCategory"></div>
+                <div class="question-text" id="questionText"></div>
+            </div>
+
+            <div class="options-grid" id="optionsContainer"></div>
+
+            <button class="btn btn-next" id="nextButton" onclick="nextQuestion()" style="display: none;">
+                Siguiente Pregunta
+            </button>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="trophy-icon">🏆</div>
+            <h2 class="results-title">¡Juego Terminado!</h2>
+            <div class="score-display" id="finalScore">0/10</div>
+            <div class="message" id="resultMessage">¡Excelente trabajo!</div>
+            
+            <div class="results-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Puntuación Total:</span>
+                    <span class="stat-value" id="totalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Respuestas Correctas:</span>
+                    <span class="stat-value" id="correctAnswers">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Respuestas Incorrectas:</span>
+                    <span class="stat-value" id="incorrectAnswers">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Porcentaje de Aciertos:</span>
+                    <span class="stat-value" id="accuracyPercentage">0%</span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="restartGame()">🔄 Jugar de Nuevo</button>
+                <button class="btn btn-secondary" onclick="goToStart()">🏠 Menú Principal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Banco de preguntas
+        const questions = [
+            {
+                id: "q001",
+                question: "¿Cuál es la capital de Francia?",
+                options: [
+                    { text: "Londres", isCorrect: false },
+                    { text: "París", isCorrect: true },
+                    { text: "Madrid", isCorrect: false },
+                    { text: "Roma", isCorrect: false }
+                ],
+                category: "Geografía",
+                difficulty: "easy"
+            },
+            {
+                id: "q002",
+                question: "¿En qué año el hombre llegó por primera vez a la Luna?",
+                options: [
+                    { text: "1965", isCorrect: false },
+                    { text: "1969", isCorrect: true },
+                    { text: "1971", isCorrect: false },
+                    { text: "1973", isCorrect: false }
+                ],
+                category: "Historia",
+                difficulty: "medium"
+            },
+            {
+                id: "q003",
+                question: "¿Cuál es el planeta más grande del sistema solar?",
+                options: [
+                    { text: "Tierra", isCorrect: false },
+                    { text: "Saturno", isCorrect: false },
+                    { text: "Júpiter", isCorrect: true },
+                    { text: "Neptuno", isCorrect: false }
+                ],
+                category: "Ciencia",
+                difficulty: "easy"
+            },
+            {
+                id: "q004",
+                question: "¿Quién escribió la novela 'Cien años de soledad'?",
+                options: [
+                    { text: "Mario Vargas Llosa", isCorrect: false },
+                    { text: "Gabriel García Márquez", isCorrect: true },
+                    { text: "Julio Cortázar", isCorrect: false },
+                    { text: "Pablo Neruda", isCorrect: false }
+                ],
+                category: "Literatura",
+                difficulty: "medium"
+            },
+            {
+                id: "q005",
+                question: "¿Cuál es el océano más grande del mundo?",
+                options: [
+                    { text: "Océano Atlántico", isCorrect: false },
+                    { text: "Océano Índico", isCorrect: false },
+                    { text: "Océano Pacífico", isCorrect: true },
+                    { text: "Océano Ártico", isCorrect: false }
+                ],
+                category: "Geografía",
+                difficulty: "easy"
+            },
+            {
+                id: "q006",
+                question: "¿Cuántos elementos tiene la tabla periódica estándar?",
+                options: [
+                    { text: "92", isCorrect: false },
+                    { text: "108", isCorrect: false },
+                    { text: "118", isCorrect: true },
+                    { text: "120", isCorrect: false }
+                ],
+                category: "Ciencia",
+                difficulty: "hard"
+            },
+            {
+                id: "q007",
+                question: "¿En qué deporte se usa el término 'hat-trick'?",
+                options: [
+                    { text: "Básquetbol", isCorrect: false },
+                    { text: "Fútbol", isCorrect: true },
+                    { text: "Tenis", isCorrect: false },
+                    { text: "Natación", isCorrect: false }
+                ],
+                category: "Deportes",
+                difficulty: "easy"
+            },
+            {
+                id: "q008",
+                question: "¿Cuál es el río más largo del mundo?",
+                options: [
+                    { text: "Río Amazonas", isCorrect: true },
+                    { text: "Río Nilo", isCorrect: false },
+                    { text: "Río Yangtsé", isCorrect: false },
+                    { text: "Río Misisipi", isCorrect: false }
+                ],
+                category: "Geografía",
+                difficulty: "medium"
+            },
+            {
+                id: "q009",
+                question: "¿Qué pintor creó la obra 'La noche estrellada'?",
+                options: [
+                    { text: "Pablo Picasso", isCorrect: false },
+                    { text: "Vincent van Gogh", isCorrect: true },
+                    { text: "Claude Monet", isCorrect: false },
+                    { text: "Salvador Dalí", isCorrect: false }
+                ],
+                category: "Arte",
+                difficulty: "medium"
+            },
+            {
+                id: "q010",
+                question: "¿Cuál es la velocidad de la luz en el vacío?",
+                options: [
+                    { text: "300,000 km/s", isCorrect: true },
+                    { text: "150,000 km/s", isCorrect: false },
+                    { text: "450,000 km/s", isCorrect: false },
+                    { text: "200,000 km/s", isCorrect: false }
+                ],
+                category: "Ciencia",
+                difficulty: "hard"
+            },
+            {
+                id: "q011",
+                question: "¿Cuántos continentes hay en el mundo?",
+                options: [
+                    { text: "5", isCorrect: false },
+                    { text: "6", isCorrect: false },
+                    { text: "7", isCorrect: true },
+                    { text: "8", isCorrect: false }
+                ],
+                category: "Geografía",
+                difficulty: "easy"
+            },
+            {
+                id: "q012",
+                question: "¿En qué año comenzó la Segunda Guerra Mundial?",
+                options: [
+                    { text: "1937", isCorrect: false },
+                    { text: "1939", isCorrect: true },
+                    { text: "1941", isCorrect: false },
+                    { text: "1943", isCorrect: false }
+                ],
+                category: "Historia",
+                difficulty: "medium"
+            },
+            {
+                id: "q013",
+                question: "¿Cuál es el animal terrestre más grande del mundo?",
+                options: [
+                    { text: "Rinoceronte", isCorrect: false },
+                    { text: "Elefante africano", isCorrect: true },
+                    { text: "Jirafa", isCorrect: false },
+                    { text: "Hipopótamo", isCorrect: false }
+                ],
+                category: "Naturaleza",
+                difficulty: "easy"
+            },
+            {
+                id: "q014",
+                question: "¿Qué gas constituye aproximadamente el 78% de la atmósfera terrestre?",
+                options: [
+                    { text: "Oxígeno", isCorrect: false },
+                    { text: "Dióxido de carbono", isCorrect: false },
+                    { text: "Nitrógeno", isCorrect: true },
+                    { text: "Argón", isCorrect: false }
+                ],
+                category: "Ciencia",
+                difficulty: "medium"
+            },
+            {
+                id: "q015",
+                question: "¿Cuál es la montaña más alta del mundo?",
+                options: [
+                    { text: "K2", isCorrect: false },
+                    { text: "Monte Everest", isCorrect: true },
+                    { text: "Kilimanjaro", isCorrect: false },
+                    { text: "Mont Blanc", isCorrect: false }
+                ],
+                category: "Geografía",
+                difficulty: "easy"
+            }
+        ];
+
+        // Estado del juego
+        let gameState = {
+            currentQuestionIndex: 0,
+            totalQuestions: 10,
+            score: 0,
+            correctAnswers: 0,
+            incorrectAnswers: 0,
+            unanswered: 0,
+            timeRemaining: 30,
+            timeLimit: 30,
+            isGameActive: false,
+            usedQuestionIds: [],
+            currentQuestion: null,
+            timerInterval: null,
+            selectedAnswer: null,
+            answerSubmitted: false
+        };
+
+        // Iniciar juego
+        function startGame() {
+            // Reiniciar estado
+            gameState = {
+                currentQuestionIndex: 0,
+                totalQuestions: 10,
+                score: 0,
+                correctAnswers: 0,
+                incorrectAnswers: 0,
+                unanswered: 0,
+                timeRemaining: 30,
+                timeLimit: 30,
+                isGameActive: true,
+                usedQuestionIds: [],
+                currentQuestion: null,
+                timerInterval: null,
+                selectedAnswer: null,
+                answerSubmitted: false
+            };
+
+            // Cambiar pantalla
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('gameScreen').classList.add('active');
+            document.getElementById('resultsScreen').classList.remove('active');
+
+            // Cargar primera pregunta
+            loadQuestion();
+        }
+
+        // Cargar pregunta
+        function loadQuestion() {
+            // Seleccionar pregunta aleatoria no usada
+            const availableQuestions = questions.filter(q => !gameState.usedQuestionIds.includes(q.id));
+            
+            if (availableQuestions.length === 0 || gameState.currentQuestionIndex >= gameState.totalQuestions) {
+                endGame();
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            gameState.currentQuestion = availableQuestions[randomIndex];
+            gameState.usedQuestionIds.push(gameState.currentQuestion.id);
+            gameState.answerSubmitted = false;
+            gameState.selectedAnswer = null;
+            gameState.timeRemaining = gameState.timeLimit;
+
+            // Mezclar opciones
+            const shuffledOptions = shuffleArray([...gameState.currentQuestion.options]);
+
+            // Actualizar UI
+            document.getElementById('questionCounter').textContent = 
+                `${gameState.currentQuestionIndex + 1}/${gameState.totalQuestions}`;
+            document.getElementById('questionCategory').textContent = 
+                `📚 ${gameState.currentQuestion.category}`;
+            document.getElementById('questionText').textContent = gameState.currentQuestion.question;
+            document.getElementById('currentScore').textContent = gameState.score;
+            document.getElementById('nextButton').style.display = 'none';
+
+            // Renderizar opciones
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            shuffledOptions.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option.text;
+                optionElement.dataset.index = index;
+                optionElement.dataset.isCorrect = option.isCorrect;
+                optionElement.onclick = () => selectAnswer(optionElement, option);
+                optionsContainer.appendChild(optionElement);
+            });
+
+            // Iniciar temporizador
+            startTimer();
+        }
+
+        // Mezclar array (Fisher-Yates)
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Iniciar temporizador
+        function startTimer() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+
+            const timerProgress = document.getElementById('timerProgress');
+            const timerText = document.getElementById('timerText');
+
+            gameState.timerInterval = setInterval(() => {
+                gameState.timeRemaining--;
+
+                const percentage = (gameState.timeRemaining / gameState.timeLimit) * 100;
+                timerProgress.style.width = percentage + '%';
+
+                // Cambiar color según tiempo restante
+                timerProgress.classList.remove('warning', 'danger');
+                if (gameState.timeRemaining <= 10) {
+                    timerProgress.classList.add('warning');
+                }
+                if (gameState.timeRemaining <= 5) {
+                    timerProgress.classList.remove('warning');
+                    timerProgress.classList.add('danger');
+                }
+
+                timerText.textContent = gameState.timeRemaining + 's';
+
+                if (gameState.timeRemaining <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    handleTimeUp();
+                }
+            }, 1000);
+        }
+
+        // Seleccionar respuesta
+        function selectAnswer(optionElement, option) {
+            if (gameState.answerSubmitted) return;
+
+            gameState.answerSubmitted = true;
+            gameState.selectedAnswer = option;
+            
+            // Detener temporizador
+            clearInterval(gameState.timerInterval);
+
+            // Deshabilitar todas las opciones
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach(opt => {
+                opt.classList.add('disabled');
+                opt.onclick = null;
+            });
+
+            const isCorrect = option.isCorrect;
+
+            if (isCorrect) {
+                // Respuesta correcta
+                optionElement.classList.add('correct');
+                optionElement.innerHTML = option.text + '<span class="option-icon">✓</span>';
+                
+                // Calcular puntos
+                const points = calculateScore(true, gameState.timeRemaining);
+                gameState.score += points;
+                gameState.correctAnswers++;
+                document.getElementById('currentScore').textContent = gameState.score;
+            } else {
+                // Respuesta incorrecta
+                optionElement.classList.add('incorrect');
+                optionElement.innerHTML = option.text + '<span class="option-icon">✗</span>';
+                
+                // Mostrar respuesta correcta
+                allOptions.forEach(opt => {
+                    if (opt.dataset.isCorrect === 'true') {
+                        opt.classList.add('correct');
+                        opt.innerHTML = opt.textContent + '<span class="option-icon">✓</span>';
+                    }
+                });
+
+                gameState.incorrectAnswers++;
+            }
+
+            // Mostrar botón siguiente
+            setTimeout(() => {
+                document.getElementById('nextButton').style.display = 'block';
+            }, 500);
+        }
+
+        // Calcular puntuación
+        function calculateScore(isCorrect, timeRemaining) {
+            if (!isCorrect) return 0;
+
+            const basePoints = 10;
+            const timeUsed = gameState.timeLimit - timeRemaining;
+            const timePercentage = timeUsed / gameState.timeLimit;
+
+            let bonusPoints = 0;
+            if (timePercentage <= 0.33) {
+                bonusPoints = 5; // Primeros 10 segundos
+            } else if (timePercentage <= 0.67) {
+                bonusPoints = 3; // Entre 10-20 segundos
+            } else if (timePercentage <= 0.83) {
+                bonusPoints = 1; // Entre 20-25 segundos
+            }
+
+            return basePoints + bonusPoints;
+        }
+
+        // Tiempo agotado
+        function handleTimeUp() {
+            if (gameState.answerSubmitted) return;
+
+            gameState.answerSubmitted = true;
+            gameState.unanswered++;
+
+            // Deshabilitar todas las opciones
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach(opt => {
+                opt.classList.add('disabled');
+                opt.onclick = null;
+                
+                // Mostrar respuesta correcta
+                if (opt.dataset.isCorrect === 'true') {
+                    opt.classList.add('correct');
+                    opt.innerHTML = opt.textContent + '<span class="option-icon">✓</span>';
+                }
+            });
+
+            // Continuar automáticamente después de 2 segundos
+            setTimeout(() => {
+                nextQuestion();
+            }, 2000);
+        }
+
+        // Siguiente pregunta
+        function nextQuestion() {
+            gameState.currentQuestionIndex++;
+
+            if (gameState.currentQuestionIndex >= gameState.totalQuestions) {
+                endGame();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        // Finalizar juego
+        function endGame() {
+            gameState.isGameActive = false;
+            clearInterval(gameState.timerInterval);
+
+            // Calcular estadísticas
+            const totalQuestions = gameState.correctAnswers + gameState.incorrectAnswers + gameState.unanswered;
+            const accuracy = totalQuestions > 0 
+                ? Math.round((gameState.correctAnswers / totalQuestions) * 100) 
+                : 0;
+
+            // Actualizar pantalla de resultados
+            document.getElementById('finalScore').textContent = 
+                `${gameState.correctAnswers}/${totalQuestions}`;
+            document.getElementById('totalScore').textContent = gameState.score + ' puntos';
+            document.getElementById('correctAnswers').textContent = gameState.correctAnswers;
+            document.getElementById('incorrectAnswers').textContent = 
+                gameState.incorrectAnswers + gameState.unanswered;
+            document.getElementById('accuracyPercentage').textContent = accuracy + '%';
+
+            // Mensaje motivacional
+            const messageElement = document.getElementById('resultMessage');
+            messageElement.className = 'message';
+            
+            if (accuracy >= 90) {
+                messageElement.textContent = '¡Excelente trabajo! Eres un verdadero campeón de trivia 🏆';
+                messageElement.classList.add('excellent');
+            } else if (accuracy >= 70) {
+                messageElement.textContent = '¡Muy bien! Tienes buenos conocimientos 💪';
+                messageElement.classList.add('good');
+            } else if (accuracy >= 50) {
+                messageElement.textContent = 'Buen intento. Sigue practicando para mejorar 📚';
+                messageElement.classList.add('good');
+            } else {
+                messageElement.textContent = 'No te desanimes. La práctica hace al maestro 🌟';
+                messageElement.classList.add('needs-practice');
+            }
+
+            // Cambiar pantalla
+            document.getElementById('gameScreen').classList.remove('active');
+            document.getElementById('resultsScreen').classList.add('active');
+        }
+
+        // Reiniciar juego
+        function restartGame() {
+            startGame();
+        }
+
+        // Volver al inicio
+        function goToStart() {
+            gameState.isGameActive = false;
+            clearInterval(gameState.timerInterval);
+            
+            document.getElementById('gameScreen').classList.remove('active');
+            document.getElementById('resultsScreen').classList.remove('active');
+            document.getElementById('startScreen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+

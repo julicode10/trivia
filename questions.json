@@ -1,0 +1,378 @@
+[
+  {
+    "id": "q001",
+    "question": "¿Cuál es la capital de Francia?",
+    "options": [
+      {
+        "text": "Londres",
+        "isCorrect": false
+      },
+      {
+        "text": "París",
+        "isCorrect": true
+      },
+      {
+        "text": "Madrid",
+        "isCorrect": false
+      },
+      {
+        "text": "Roma",
+        "isCorrect": false
+      }
+    ],
+    "category": "Geografía",
+    "difficulty": "easy",
+    "explanation": "París es la capital y ciudad más poblada de Francia."
+  },
+  {
+    "id": "q002",
+    "question": "¿En qué año el hombre llegó por primera vez a la Luna?",
+    "options": [
+      {
+        "text": "1965",
+        "isCorrect": false
+      },
+      {
+        "text": "1969",
+        "isCorrect": true
+      },
+      {
+        "text": "1971",
+        "isCorrect": false
+      },
+      {
+        "text": "1973",
+        "isCorrect": false
+      }
+    ],
+    "category": "Historia",
+    "difficulty": "medium",
+    "explanation": "El 20 de julio de 1969, la misión Apolo 11 llevó a los primeros humanos a la Luna."
+  },
+  {
+    "id": "q003",
+    "question": "¿Cuál es el planeta más grande del sistema solar?",
+    "options": [
+      {
+        "text": "Tierra",
+        "isCorrect": false
+      },
+      {
+        "text": "Saturno",
+        "isCorrect": false
+      },
+      {
+        "text": "Júpiter",
+        "isCorrect": true
+      },
+      {
+        "text": "Neptuno",
+        "isCorrect": false
+      }
+    ],
+    "category": "Ciencia",
+    "difficulty": "easy",
+    "explanation": "Júpiter es el planeta más grande del sistema solar, con una masa mayor que todos los demás planetas juntos."
+  },
+  {
+    "id": "q004",
+    "question": "¿Quién escribió la novela 'Cien años de soledad'?",
+    "options": [
+      {
+        "text": "Mario Vargas Llosa",
+        "isCorrect": false
+      },
+      {
+        "text": "Gabriel García Márquez",
+        "isCorrect": true
+      },
+      {
+        "text": "Julio Cortázar",
+        "isCorrect": false
+      },
+      {
+        "text": "Pablo Neruda",
+        "isCorrect": false
+      }
+    ],
+    "category": "Literatura",
+    "difficulty": "medium",
+    "explanation": "Gabriel García Márquez, escritor colombiano, ganó el Premio Nobel de Literatura en 1982."
+  },
+  {
+    "id": "q005",
+    "question": "¿Cuál es el océano más grande del mundo?",
+    "options": [
+      {
+        "text": "Océano Atlántico",
+        "isCorrect": false
+      },
+      {
+        "text": "Océano Índico",
+        "isCorrect": false
+      },
+      {
+        "text": "Océano Pacífico",
+        "isCorrect": true
+      },
+      {
+        "text": "Océano Ártico",
+        "isCorrect": false
+      }
+    ],
+    "category": "Geografía",
+    "difficulty": "easy",
+    "explanation": "El Océano Pacífico cubre aproximadamente un tercio de la superficie terrestre."
+  },
+  {
+    "id": "q006",
+    "question": "¿Cuántos elementos tiene la tabla periódica estándar?",
+    "options": [
+      {
+        "text": "92",
+        "isCorrect": false
+      },
+      {
+        "text": "108",
+        "isCorrect": false
+      },
+      {
+        "text": "118",
+        "isCorrect": true
+      },
+      {
+        "text": "120",
+        "isCorrect": false
+      }
+    ],
+    "category": "Ciencia",
+    "difficulty": "hard",
+    "explanation": "La tabla periódica estándar contiene 118 elementos, desde el hidrógeno (1) hasta el oganesón (118)."
+  },
+  {
+    "id": "q007",
+    "question": "¿En qué deporte se usa el término 'hat-trick'?",
+    "options": [
+      {
+        "text": "Básquetbol",
+        "isCorrect": false
+      },
+      {
+        "text": "Fútbol",
+        "isCorrect": true
+      },
+      {
+        "text": "Tenis",
+        "isCorrect": false
+      },
+      {
+        "text": "Natación",
+        "isCorrect": false
+      }
+    ],
+    "category": "Deportes",
+    "difficulty": "easy",
+    "explanation": "Un hat-trick es cuando un jugador marca tres goles en un mismo partido de fútbol."
+  },
+  {
+    "id": "q008",
+    "question": "¿Cuál es el río más largo del mundo?",
+    "options": [
+      {
+        "text": "Río Amazonas",
+        "isCorrect": true
+      },
+      {
+        "text": "Río Nilo",
+        "isCorrect": false
+      },
+      {
+        "text": "Río Yangtsé",
+        "isCorrect": false
+      },
+      {
+        "text": "Río Misisipi",
+        "isCorrect": false
+      }
+    ],
+    "category": "Geografía",
+    "difficulty": "medium",
+    "explanation": "El río Amazonas es el más largo del mundo con aproximadamente 6,400 km de longitud."
+  },
+  {
+    "id": "q009",
+    "question": "¿Qué pintor creó la obra 'La noche estrellada'?",
+    "options": [
+      {
+        "text": "Pablo Picasso",
+        "isCorrect": false
+      },
+      {
+        "text": "Vincent van Gogh",
+        "isCorrect": true
+      },
+      {
+        "text": "Claude Monet",
+        "isCorrect": false
+      },
+      {
+        "text": "Salvador Dalí",
+        "isCorrect": false
+      }
+    ],
+    "category": "Arte",
+    "difficulty": "medium",
+    "explanation": "Vincent van Gogh pintó 'La noche estrellada' en 1889 durante su estancia en el asilo de Saint-Rémy."
+  },
+  {
+    "id": "q010",
+    "question": "¿Cuál es la velocidad de la luz en el vacío?",
+    "options": [
+      {
+        "text": "300,000 km/s",
+        "isCorrect": true
+      },
+      {
+        "text": "150,000 km/s",
+        "isCorrect": false
+      },
+      {
+        "text": "450,000 km/s",
+        "isCorrect": false
+      },
+      {
+        "text": "200,000 km/s",
+        "isCorrect": false
+      }
+    ],
+    "category": "Ciencia",
+    "difficulty": "hard",
+    "explanation": "La velocidad de la luz en el vacío es aproximadamente 299,792,458 metros por segundo, comúnmente redondeada a 300,000 km/s."
+  },
+  {
+    "id": "q011",
+    "question": "¿Cuántos continentes hay en el mundo?",
+    "options": [
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      },
+      {
+        "text": "7",
+        "isCorrect": true
+      },
+      {
+        "text": "8",
+        "isCorrect": false
+      }
+    ],
+    "category": "Geografía",
+    "difficulty": "easy",
+    "explanation": "Los 7 continentes son: África, Antártida, Asia, Europa, América del Norte, Oceanía y América del Sur."
+  },
+  {
+    "id": "q012",
+    "question": "¿En qué año comenzó la Segunda Guerra Mundial?",
+    "options": [
+      {
+        "text": "1937",
+        "isCorrect": false
+      },
+      {
+        "text": "1939",
+        "isCorrect": true
+      },
+      {
+        "text": "1941",
+        "isCorrect": false
+      },
+      {
+        "text": "1943",
+        "isCorrect": false
+      }
+    ],
+    "category": "Historia",
+    "difficulty": "medium",
+    "explanation": "La Segunda Guerra Mundial comenzó el 1 de septiembre de 1939 con la invasión de Polonia por parte de Alemania."
+  },
+  {
+    "id": "q013",
+    "question": "¿Cuál es el animal terrestre más grande del mundo?",
+    "options": [
+      {
+        "text": "Rinoceronte",
+        "isCorrect": false
+      },
+      {
+        "text": "Elefante africano",
+        "isCorrect": true
+      },
+      {
+        "text": "Jirafa",
+        "isCorrect": false
+      },
+      {
+        "text": "Hipopótamo",
+        "isCorrect": false
+      }
+    ],
+    "category": "Naturaleza",
+    "difficulty": "easy",
+    "explanation": "El elefante africano puede pesar hasta 7 toneladas y medir hasta 4 metros de altura."
+  },
+  {
+    "id": "q014",
+    "question": "¿Qué gas constituye aproximadamente el 78% de la atmósfera terrestre?",
+    "options": [
+      {
+        "text": "Oxígeno",
+        "isCorrect": false
+      },
+      {
+        "text": "Dióxido de carbono",
+        "isCorrect": false
+      },
+      {
+        "text": "Nitrógeno",
+        "isCorrect": true
+      },
+      {
+        "text": "Argón",
+        "isCorrect": false
+      }
+    ],
+    "category": "Ciencia",
+    "difficulty": "medium",
+    "explanation": "El nitrógeno (N₂) constituye aproximadamente el 78% de la atmósfera, mientras que el oxígeno representa alrededor del 21%."
+  },
+  {
+    "id": "q015",
+    "question": "¿Cuál es la montaña más alta del mundo?",
+    "options": [
+      {
+        "text": "K2",
+        "isCorrect": false
+      },
+      {
+        "text": "Monte Everest",
+        "isCorrect": true
+      },
+      {
+        "text": "Kilimanjaro",
+        "isCorrect": false
+      },
+      {
+        "text": "Mont Blanc",
+        "isCorrect": false
+      }
+    ],
+    "category": "Geografía",
+    "difficulty": "easy",
+    "explanation": "El Monte Everest, ubicado en la cordillera del Himalaya, tiene una altura de 8,848.86 metros sobre el nivel del mar."
+  }
+]
+
